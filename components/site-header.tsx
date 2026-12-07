@@ -4,13 +4,11 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const navigation = [
-  { label: "Home", href: "#home" },
-  { label: "About me", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Tech Stack", href: "#tech-stack" },
-  { label: "Portfolio", href: "#portfolio" },
-  { label: "Case Study", href: "#case-study" },
-  { label: "Certifications", href: "#certifications" },
+  { label: "Beranda", href: "#home" },
+  { label: "Keahlian", href: "#skills" },
+  { label: "Teknologi", href: "#tech-stack" },
+  { label: "Portofolio", href: "#portfolio" },
+  { label: "Sertifikasi", href: "#certifications" },
 ];
 
 export function SiteHeader() {
@@ -49,7 +47,7 @@ export function SiteHeader() {
         </ul>
 
         <a className="button button-primary nav-cta" href="mailto:hello@muhammadripaldi.dev">
-          Hire Me <ArrowUpRight aria-hidden="true" size={15} />
+          Hubungi Saya <ArrowUpRight aria-hidden="true" size={15} />
         </a>
       </nav>
     </header>

@@ -20,107 +20,82 @@ const skills: {
 }[] = [
   {
     title: "Frontend Development",
-    description: "Responsive UI, reusable components, and thoughtful user experiences.",
+    description: "UI responsif, komponen yang dapat dipakai ulang, dan pengalaman pengguna yang matang.",
     icon: AppWindow,
   },
   {
     title: "Backend Development",
     description:
-      "Application logic, authentication, validation, and payment, email/SMTP, and WhatsApp integrations.",
+      "Logika aplikasi, autentikasi, validasi, serta integrasi pembayaran, email/SMTP, dan WhatsApp.",
     icon: ServerCog,
   },
   {
     title: "Fullstack Development",
-    description: "End-to-end integration that keeps the whole product fast and cohesive.",
+    description: "Integrasi end-to-end agar seluruh produk tetap cepat dan menyatu.",
     icon: Workflow,
   },
   {
     title: "Database Design",
-    description: "Schema design, table relationships, and well-optimized queries.",
+    description: "Desain skema, relasi antartabel, dan query yang teroptimasi.",
     icon: Database,
   },
   {
     title: "Deployment & DevOps",
-    description: "Environment configuration, server deployment, and stable releases.",
+    description: "Konfigurasi environment, deployment ke server, dan rilis yang stabil.",
     icon: Blocks,
   },
   {
     title: "SEO Optimization",
-    description: "Technical SEO, page performance, metadata, and SEO-friendly URLs.",
+    description: "SEO teknis, performa halaman, metadata, dan URL yang ramah SEO.",
     icon: SearchCheck,
   },
   {
     title: "WordPress Development",
-    description: "Theme and plugin setup, landing pages, UI updates, and business integrations.",
+    description: "Pengaturan tema dan plugin, landing page, pembaruan UI, dan integrasi bisnis.",
     icon: Globe2,
   },
   {
     title: "Application Architecture",
-    description: "Clean, maintainable code built around real user and business needs.",
+    description: "Kode yang bersih dan mudah dirawat, dibangun sesuai kebutuhan nyata pengguna dan bisnis.",
     icon: Braces,
   },
 ];
 
 export function AboutAndSkills() {
   return (
-    <>
-      <section className="section" id="about">
-        <div className="container about-grid">
+    <section className="section" id="skills">
+      <div className="container">
+        <div className="skill-header">
           <Reveal>
-            <p className="eyebrow">A little about me</p>
+            <p className="eyebrow">Yang saya kerjakan</p>
             <h2 className="section-title">
-              I bring ideas
+              End-to-end development
               <br />
-              <span className="accent-text">to life.</span>
+              <span className="accent-text">
+                dengan perhatian pada setiap detail.
+              </span>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="about-copy">
-              I am an IT Developer experienced in building web applications from
-              the ground up, ensuring they are production-ready. I bridge the gap
-              between user-centric interface design and robust, secure, and
-              maintainable backend systems. My development process focuses on
-              clean code, performance, and aligning technical solutions with
-              business and user needs. From crafting responsive UIs and
-              application logic to architecting databases and integrating
-              third-party services, I ensure every project is built to be
-              stable, scalable, and ready for deployment.
-            </p>
-            {/* GANTI LINK CV: letakkan file CV Anda di public/ dengan nama ini. */}
-            <a className="button button-secondary" download href="/Muhammad-Ripaldi-CV.pdf" style={{ marginTop: 24 }}>
-              Download CV <span aria-hidden="true">↗</span>
-            </a>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section" id="skills" style={{ paddingTop: 18 }}>
-        <div className="container">
-          <Reveal className="section-heading">
-            <p className="eyebrow">What I do</p>
-            <h2 className="section-title">
-              End-to-end development,
-              <br />
-              <span className="accent-text">built with care.</span>
-            </h2>
-            <p className="section-copy">
-              A versatile toolkit for shaping thoughtful interfaces and dependable
-              products that are ready to grow.
+            <p className="section-copy skill-intro">
+              Menggabungkan beragam keahlian untuk membangun intuitive
+              interfaces dan robust applications yang fungsional, andal, serta
+              scalable.
             </p>
           </Reveal>
-          <StaggerGroup className="skill-grid">
-            {skills.map(({ title, description, icon: Icon }) => (
-              <StaggerItem className="skill-card" key={title}>
-                <span className="skill-icon">
-                  <Icon aria-hidden="true" size={20} strokeWidth={1.8} />
-                </span>
-                <h3 className="skill-title">{title}</h3>
-                <p className="skill-description">{description}</p>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
         </div>
-      </section>
-    </>
+        <StaggerGroup className="skill-grid">
+          {skills.map(({ title, description, icon: Icon }) => (
+            <StaggerItem className="skill-card" key={title}>
+              <span className="skill-icon">
+                <Icon aria-hidden="true" size={20} strokeWidth={1.8} />
+              </span>
+              <h3 className="skill-title">{title}</h3>
+              <p className="skill-description">{description}</p>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+      </div>
+    </section>
   );
 }

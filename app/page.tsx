@@ -22,9 +22,9 @@ export default function Home() {
             <span className="brand-mark">MR</span>
             <span>Muhammad Ripaldi</span>
           </a>
-          <p>Designed &amp; built with care. © 2026.</p>
+          <p>Dirancang &amp; dibangun dengan sepenuh hati. © 2026.</p>
           <a className="footer-link" href="mailto:hello@muhammadripaldi.dev">
-            Let&apos;s work together <span aria-hidden="true">↗</span>
+            Ayo bekerja sama <span aria-hidden="true">↗</span>
           </a>
         </div>
       </footer>

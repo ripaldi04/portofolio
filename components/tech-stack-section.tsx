@@ -12,20 +12,23 @@ import {
 } from "lucide-react";
 import {
   SiDocker,
+  SiDotnet,
   SiGit,
   SiGithub,
+  SiGitlab,
   SiHtml5,
   SiJavascript,
   SiLaravel,
   SiMysql,
+  SiNginx,
   SiNextdotjs,
   SiPhp,
   SiPostgresql,
   SiPython,
+  SiRabbitmq,
   SiTailwindcss,
   SiWordpress,
 } from "react-icons/si";
-import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/reveal";
 
@@ -42,7 +45,7 @@ type TechGroup = {
 
 const groups: TechGroup[] = [
   {
-    title: "Languages & Markup",
+    title: "Bahasa & Markup",
     icon: CodeXml,
     items: [
       {
@@ -61,10 +64,14 @@ const groups: TechGroup[] = [
         label: "Python",
         icon: <SiPython aria-hidden="true" className="tech-icon" />,
       },
+      {
+        label: "C#",
+        icon: <CodeXml aria-hidden="true" className="tech-plain-icon" />,
+      },
     ],
   },
   {
-    title: "Frameworks & Styling",
+    title: "Framework & Styling",
     icon: Boxes,
     items: [
       {
@@ -74,6 +81,10 @@ const groups: TechGroup[] = [
       {
         label: "Laravel",
         icon: <SiLaravel aria-hidden="true" className="tech-icon" />,
+      },
+      {
+        label: "ASP.NET Core",
+        icon: <SiDotnet aria-hidden="true" className="tech-icon" />,
       },
       {
         label: "Tailwind CSS",
@@ -86,7 +97,7 @@ const groups: TechGroup[] = [
     ],
   },
   {
-    title: "Database & Architecture",
+    title: "Database & Arsitektur",
     icon: Database,
     items: [
       {
@@ -98,7 +109,19 @@ const groups: TechGroup[] = [
         icon: <SiPostgresql aria-hidden="true" className="tech-icon" />,
       },
       {
-        label: "Database Architecture",
+        label: "SQL Server",
+        icon: <Database aria-hidden="true" className="tech-plain-icon" />,
+      },
+      {
+        label: "Microservices",
+        icon: <Boxes aria-hidden="true" className="tech-plain-icon" />,
+      },
+      {
+        label: "RabbitMQ",
+        icon: <SiRabbitmq aria-hidden="true" className="tech-icon" />,
+      },
+      {
+        label: "Arsitektur Database",
         icon: <Server aria-hidden="true" className="tech-plain-icon" />,
       },
     ],
@@ -120,6 +143,14 @@ const groups: TechGroup[] = [
         icon: <SiGithub aria-hidden="true" className="tech-icon" />,
       },
       {
+        label: "GitLab CI",
+        icon: <SiGitlab aria-hidden="true" className="tech-icon" />,
+      },
+      {
+        label: "Nginx",
+        icon: <SiNginx aria-hidden="true" className="tech-icon" />,
+      },
+      {
         label: "CI/CD",
         icon: <GitBranch aria-hidden="true" className="tech-plain-icon" />,
       },
@@ -130,15 +161,15 @@ const groups: TechGroup[] = [
     ],
   },
   {
-    title: "Optimization & Search",
+    title: "Optimasi & Pencarian",
     icon: Search,
     items: [
       {
-        label: "Technical SEO",
+        label: "SEO Teknis",
         icon: <Search aria-hidden="true" className="tech-plain-icon" />,
       },
       {
-        label: "Web Performance Optimization",
+        label: "Optimasi Performa Web",
         icon: <Gauge aria-hidden="true" className="tech-plain-icon" />,
       },
     ],
@@ -166,16 +197,14 @@ function MarqueeRow({
     <div className="marquee">
       <div className={`marquee-track${reverse ? " marquee-reverse" : ""}`}>
         {loop.map(({ label, icon }, i) => (
-          <motion.div
+          <div
             aria-hidden={i >= items.length}
             className="tech-card"
             key={`${label}-${i}`}
-            whileHover={{ scale: 1.08, y: -2 }}
-            transition={{ type: "spring", stiffness: 400, damping: 22 }}
           >
             {icon}
             <span>{label}</span>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>
@@ -188,15 +217,15 @@ export function TechStackSection() {
       <div className="container">
         <div className="tech-heading">
           <Reveal>
-            <p className="eyebrow">My toolkit</p>
+            <p className="eyebrow">Perangkat saya</p>
             <h2 className="section-title">
-              The tools behind
+              Teknologi di balik
               <br />
-              <span className="accent-text">the work.</span>
+              <span className="accent-text">setiap karya.</span>
             </h2>
             <p className="section-copy">
-              A practical stack for creating, shipping, and improving web
-              products.
+              Stack praktis untuk membuat, merilis, dan menyempurnakan produk
+              web.
             </p>
           </Reveal>
         </div>

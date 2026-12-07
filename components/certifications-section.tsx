@@ -1,67 +1,195 @@
 "use client";
 
-import { Award, BadgeCheck, GraduationCap } from "lucide-react";
+import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, FileText, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/reveal";
 
-const certifications = [
+type Certification = {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  image: string;
+  pdf?: string;
+};
+
+const certifications: Certification[] = [
   {
-    title: "Alibaba Certified Developer",
-    organization: "Alibaba Cloud",
-    icon: BadgeCheck,
+    id: "alibaba-cloud",
+    title: "Alibaba Cloud Certified Developer",
+    issuer: "Alibaba Cloud",
+    date: "Berlaku hingga Jul 2026",
+    image: "/certificates/alibaba-cloud.webp",
   },
   {
-    title: "Fullstack Web Development",
-    organization: "PT Global Investment Institusi · MSIB Batch 7",
-    icon: GraduationCap,
+    id: "fswd-kompetensi",
+    title: "Full-Stack Web Development",
+    issuer: "PT Global Investment Institusi · MSIB Batch 7",
+    date: "Des 2024 · Predikat Very Good",
+    image: "/certificates/msib7-fswd-kompetensi.webp",
+    pdf: "/certificates/msib7-fswd-kompetensi.pdf",
   },
   {
-    title: "UI/UX Design",
-    organization:
-      "PT Global Investment Institusi · Studi Independen Bersertifikat – Kampus Merdeka",
-    icon: Award,
+    id: "fswd-penyelesaian",
+    title: "MSIB Batch 7 – Essential Programming Course",
+    issuer: "PT Global Investment Institusi · Kampus Merdeka",
+    date: "Sep – Des 2024",
+    image: "/certificates/msib7-fswd-penyelesaian.webp",
+    pdf: "/certificates/msib7-fswd-penyelesaian.pdf",
+  },
+  {
+    id: "uiux-design",
+    title: "UI/UX Design and Development",
+    issuer: "LearningX · Xpresso 4",
+    date: "Des 2024",
+    image: "/certificates/uiux-design.webp",
+    pdf: "/certificates/uiux-design.pdf",
+  },
+  {
+    id: "studi-independen",
+    title: "Studi Independen Bersertifikat Angkatan 7",
+    issuer: "Kampus Merdeka · PT Global Investment Institusi",
+    date: "2024",
+    image: "/certificates/studi-independen.webp",
+    pdf: "/certificates/studi-independen.pdf",
   },
 ];
 
 export function CertificationsSection() {
+  const [selected, setSelected] = useState<Certification | null>(null);
+
+  useEffect(() => {
+    if (!selected) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setSelected(null);
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selected]);
+
   return (
     <>
       <section className="section" id="certifications">
         <div className="container">
           <Reveal className="section-heading">
-            <p className="eyebrow">Learning &amp; growth</p>
+            <p className="eyebrow">Belajar &amp; berkembang</p>
             <h2 className="section-title">
-              Certifications &
+              Sertifikasi &
               <br />
-              <span className="accent-text">recognition.</span>
+              <span className="accent-text">pengakuan.</span>
             </h2>
+            <p className="section-copy">
+              Sertifikasi profesional yang membuktikan keahlian saya di bidang
+              pengembangan web. Pilih salah satu untuk melihatnya.
+            </p>
           </Reveal>
           <StaggerGroup className="certification-grid">
-            {certifications.map(({ title, organization, icon: Icon }) => (
-              <StaggerItem className="certification-card" key={title}>
-                <span className="certification-icon">
-                  <Icon aria-hidden="true" size={21} strokeWidth={1.8} />
-                </span>
-                <span>
-                  <h3 className="certification-title">{title}</h3>
-                  <p className="certification-org">{organization}</p>
-                </span>
+            {certifications.map((cert) => (
+              <StaggerItem key={cert.id}>
+                <button
+                  aria-label={`Lihat sertifikat: ${cert.title}`}
+                  className="certification-card"
+                  onClick={() => setSelected(cert)}
+                  type="button"
+                >
+                  <span className="certification-thumb">
+                    <Image
+                      alt=""
+                      className="certification-image"
+                      fill
+                      sizes="(max-width: 580px) 90vw, (max-width: 820px) 44vw, 360px"
+                      src={cert.image}
+                    />
+                  </span>
+                  <span className="certification-body">
+                    <span className="certification-title">{cert.title}</span>
+                    <span className="certification-org">{cert.issuer}</span>
+                    <span className="certification-date">{cert.date}</span>
+                  </span>
+                </button>
               </StaggerItem>
             ))}
           </StaggerGroup>
         </div>
       </section>
 
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            animate={{ opacity: 1 }}
+            className="modal-backdrop"
+            exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }}
+            onClick={() => setSelected(null)}
+          >
+            <motion.section
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              aria-labelledby="certificate-title"
+              aria-modal="true"
+              className="case-modal certificate-modal"
+              exit={{ opacity: 0, y: 12, scale: 0.98 }}
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
+              onClick={(event) => event.stopPropagation()}
+              role="dialog"
+              transition={{ duration: 0.2, ease: "easeOut" }}
+            >
+              <button
+                aria-label="Tutup sertifikat"
+                className="modal-close"
+                onClick={() => setSelected(null)}
+                type="button"
+              >
+                <X aria-hidden="true" size={18} />
+              </button>
+              <Image
+                alt={`Sertifikat ${selected.title}`}
+                className="certificate-full"
+                height={1000}
+                sizes="(max-width: 620px) 90vw, 560px"
+                src={selected.image}
+                width={1400}
+              />
+              <p className="eyebrow">{selected.issuer}</p>
+              <h2 className="section-title" id="certificate-title">
+                {selected.title}
+              </h2>
+              <p className="modal-description">{selected.date}</p>
+              <a
+                className="button button-primary"
+                href={selected.pdf ?? selected.image}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {selected.pdf ? (
+                  <>
+                    <FileText aria-hidden="true" size={15} /> Buka PDF
+                  </>
+                ) : (
+                  <>
+                    Lihat ukuran penuh <ArrowUpRight aria-hidden="true" size={15} />
+                  </>
+                )}
+              </a>
+            </motion.section>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <section className="contact-strip">
         <div className="container contact-strip-inner">
           <div>
-            <p className="eyebrow">Have a project in mind?</p>
-            <h2 className="section-title">Let&apos;s make it happen.</h2>
+            <p className="eyebrow">Punya rencana proyek?</p>
+            <h2 className="section-title">Mari wujudkan bersama.</h2>
             <p className="section-copy">
-              Let&apos;s talk about what you&apos;re building and how I can help.
+              Ceritakan apa yang sedang Anda bangun dan bagaimana saya bisa membantu.
             </p>
           </div>
           <a className="button button-primary" href="mailto:hello@muhammadripaldi.dev">
-            Hire Me <span aria-hidden="true">↗</span>
+            Hubungi Saya <span aria-hidden="true">↗</span>
           </a>
         </div>
       </section>

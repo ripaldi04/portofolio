@@ -14,7 +14,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Reveal } from "@/components/reveal";
 
-type ProjectCategory = "Fullstack Projects" | "WordPress Development";
+type ProjectCategory = "Proyek Fullstack" | "Pengembangan WordPress";
 
 type Project = {
   id: string;
@@ -27,116 +27,259 @@ type Project = {
   description: string;
   highlights: string[];
   stack: string[];
+  link?: string;
 };
 
 const projects: Project[] = [
   {
-    id: "education-one",
-    title: "Educational Platform",
-    category: "Fullstack Projects",
-    image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop",
-    imageAlt: "Workspace for a digital learning platform",
-    summary: "Learning management experience for students and educators.",
-    quantity: "Project 01 of 2",
+    id: "hris",
+    title: "HRIS Microservices",
+    category: "Proyek Fullstack",
+    image: "/projects/hris.webp",
+    imageAlt: "Dashboard HRIS berisi ringkasan karyawan, kehadiran, dan cuti",
+    summary: "Sistem SDM untuk data karyawan, absensi, cuti, dan penggajian.",
+    quantity: ".NET Microservices",
     description:
-      "A learning platform concept connecting students, learning materials, and instructors through a clear, responsive experience. The work brings course discovery and learning workflows together in one place.",
+      "Human Resource Information System yang dibangun dengan arsitektur microservices ASP.NET Core. Tim HR mengelola karyawan, departemen, dan jabatan, memantau absensi harian dan persetujuan cuti, memproses penggajian bulanan beserta slip gaji, serta meninjau jejak audit dari satu dashboard. Antar-service berkomunikasi lewat event RabbitMQ dan berada di balik gateway Nginx.",
     highlights: [
-      "Responsive course and lesson experience",
-      "Structured user access and learning flows",
-      "Backend-ready data and content architecture",
-      "Performance-minded, accessible interface",
+      "Identity service dengan JWT, refresh token, role, dan verifikasi dua langkah (TOTP)",
+      "Pengelolaan karyawan, departemen, dan jabatan lewat aplikasi web MVC",
+      "Absensi masuk/pulang serta pengajuan dan persetujuan cuti",
+      "Proses penggajian bulanan dan slip gaji yang bisa diunduh",
+      "Notifikasi email dan audit log berbasis event RabbitMQ (outbox pattern)",
     ],
-    stack: ["Next.js", "Laravel", "MySQL", "Tailwind CSS"],
+    stack: [
+      "ASP.NET Core (.NET 10)",
+      "SQL Server",
+      "RabbitMQ",
+      "Nginx",
+      "Docker",
+      "GitLab CI",
+    ],
   },
   {
-    id: "education-two",
-    title: "Educational Platform",
-    category: "Fullstack Projects",
-    image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop",
-    imageAlt: "Online collaboration for a digital classroom",
-    summary: "A second education project focused on a simpler learning journey.",
-    quantity: "Project 02 of 2",
+    id: "uqibla",
+    title: "Uqibla",
+    category: "Proyek Fullstack",
+    image: "/projects/uqibla.webp",
+    imageAlt: "Beranda Uqibla yang menampilkan e-book unggulan",
+    summary: "Marketplace e-book dan event dengan program affiliate bawaan.",
+    quantity: "Marketplace Produk Digital",
     description:
-      "A second education project focused on helping learners find the right material, follow their progress, and return to their coursework with less friction.",
+      "uqibla.asia adalah marketplace belajar digital tempat pembaca membeli e-book pilihan, mendaftar event gratis maupun premium, dan membaca artikel. Kreator bisa menjual e-book mereka di platform ini, sementara affiliate mempromosikan produk dengan link sendiri dan mendapat komisi dari transaksi yang memenuhi syarat.",
     highlights: [
-      "Learner-first information hierarchy",
-      "Progress and content management flows",
-      "Reusable components for course content",
-      "Designed for mobile and desktop screens",
+      "Toko e-book dengan bundling, kategori, dan harga diskon",
+      "Penjualan tiket event dengan jenis tiket dan landing page yang bisa diatur",
+      "Program affiliate dengan pelacakan link, konversi, dan komisi",
+      "Pembayaran Midtrans dengan akses otomatis ke produk yang dibeli",
+      "Panel admin Filament dengan notifikasi WhatsApp dan audit log",
     ],
-    stack: ["PHP", "JavaScript", "MySQL", "Responsive UI"],
+    stack: [
+      "Laravel 13",
+      "PHP 8.3",
+      "Filament",
+      "MySQL",
+      "Tailwind CSS",
+      "Midtrans",
+    ],
+    link: "https://uqibla.asia",
   },
   {
-    id: "booking",
-    title: "Online Booking System",
-    category: "Fullstack Projects",
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop",
-    imageAlt: "Analytics dashboard for an online booking system",
-    summary: "A streamlined booking flow from service selection to confirmation.",
-    quantity: "Fullstack",
+    id: "pelestari-hub",
+    title: "Pelestari Hub",
+    category: "Proyek Fullstack",
+    image: "/projects/pelestari-hub-v2.webp",
+    imageAlt: "Halaman Jurnal Umum di Pelestari Hub",
+    summary: "ERP internal untuk keuangan, SDM, general affair, dan pelatihan.",
+    quantity: "ERP Internal",
     description:
-      "A booking system concept that guides customers through service selection and reservation, while giving a business a clear view of upcoming appointments.",
+      "Pelestari Hub adalah platform operasional internal PT Peduli Lestari Indonesia. Setiap divisi bekerja dari dashboard masing-masing: keuangan mengelola invoice, jurnal, rekonsiliasi bank, dan laporan keuangan; HR memantau data karyawan dan absensi; general affair mengelola aset dan purchase order; dan tim pelatihan merencanakan batch serta anggarannya.",
     highlights: [
-      "Simple service and schedule selection",
-      "Validated reservation and confirmation flow",
-      "Admin-friendly booking overview",
-      "Ready to connect to email notifications",
+      "Modul akuntansi: jurnal, buku besar, jurnal penutup, dan rekonsiliasi bank",
+      "Laporan laba rugi, neraca, neraca saldo, dan arus kas",
+      "Invoice, RAB, dan pelacakan purchase order",
+      "Dashboard berbasis role untuk keuangan, HR, GA, manajer, dan karyawan",
+      "Ekspor Excel/PDF, OCR KTP & SIM, penyimpanan file di Cloudflare R2, dan web push notification",
     ],
-    stack: ["Laravel", "PHP", "MySQL", "JavaScript"],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "NextAuth",
+      "MySQL",
+      "Tailwind CSS",
+      "shadcn/ui",
+    ],
   },
   {
-    id: "travel",
-    title: "Travel Management System",
-    category: "Fullstack Projects",
-    image:
-      "https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=600&auto=format&fit=crop",
-    imageAlt: "Travel planning map and itinerary",
-    summary: "One place to organize trip details and travel operations.",
-    quantity: "Fullstack",
+    id: "bisnis-hukum",
+    title: "Bisnis & Hukum",
+    category: "Proyek Fullstack",
+    image: "/projects/bisnis-hukum.webp",
+    imageAlt: "Beranda platform Bisnis & Hukum",
+    summary: "Produk digital, kelas live, dan manajemen event dalam satu platform.",
+    quantity: "Platform Edukasi",
     description:
-      "A travel management system concept for organizing trip details and reducing manual coordination with one structured view of travel information.",
+      "bisnisdanhukum.com adalah platform multifungsi yang menggabungkan marketplace e-book bertema bisnis dan hukum, pusat pendaftaran kelas live interaktif, dan sistem reservasi untuk event offline profesional.",
     highlights: [
-      "Centralized travel and itinerary records",
-      "Clear workflows for managing trip details",
-      "Structured data relationships",
-      "Responsive operational dashboard",
+      "Alur e-commerce yang aman untuk penjualan dan pengiriman e-book otomatis",
+      "Pendaftaran kelas live yang terhubung dengan data peserta",
+      "Modul event offline dari publikasi informasi hingga tiket",
+      "Integrasi payment gateway untuk checkout yang instan dan aman",
+      "Dashboard admin untuk penjualan, peserta kelas, dan pendaftar event",
     ],
-    stack: ["Laravel", "MySQL", "Tailwind CSS", "JavaScript"],
+    stack: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "JavaScript", "Payment Gateway"],
+    link: "https://bisnisdanhukum.com",
   },
   {
-    id: "company-profile",
-    title: "Company Profile",
-    category: "WordPress Development",
-    image:
-      "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=600&auto=format&fit=crop",
-    imageAlt: "A clean company website shown on a laptop",
-    summary: "Five business websites built for clear, confident brand storytelling.",
-    quantity: "5 websites",
+    id: "salesmarkethink",
+    title: "Salesmarkethink",
+    category: "Proyek Fullstack",
+    image: "/projects/salesmarkethink.webp",
+    imageAlt: "Beranda platform membership Salesmarkethink",
+    summary: "Platform membership dengan akses bertingkat ke kursus dan artikel.",
+    quantity: "Platform Edukasi",
     description:
-      "A collection of five company profile websites designed to help businesses present their services, build trust, and make it easy for visitors to get in touch.",
+      "salesmarkethink.com menyatukan kursus, artikel, dan playlist dalam satu ekosistem membership. Akses konten dibatasi secara dinamis sesuai level akun member, reguler atau premium.",
     highlights: [
-      "Five tailored company profile experiences",
-      "Responsive layouts and clear calls to action",
-      "WordPress setup with manageable content",
-      "SEO-friendly page structure",
+      "Autentikasi dan otorisasi member yang dibangun dengan Laravel",
+      "Logika pembatasan konten untuk member reguler dan premium",
+      "Pembayaran otomatis yang langsung membuka konten premium setelah checkout",
+      "Modul kursus terstruktur dan playlist video",
+      "Pengecekan status member yang cepat setiap kali konten dibuka",
     ],
-    stack: ["WordPress", "PHP", "SEO", "Responsive Design"],
+    stack: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "JavaScript", "Payment Gateway"],
+    link: "https://salesmarkethink.com",
+  },
+  {
+    id: "umroh-haji",
+    title: "E-Umroh & Haji Management",
+    category: "Proyek Fullstack",
+    image: "/projects/umroh-haji.webp",
+    imageAlt: "Website paket perjalanan haji dan umroh",
+    summary: "Reservasi paket dan manajemen jamaah untuk biro perjalanan.",
+    quantity: "Sistem Manajemen Travel",
+    description:
+      "Platform untuk memodernisasi proses bisnis biro perjalanan haji dan umroh. Calon jamaah bisa memilih paket secara transparan, sementara admin mengelola manifes keberangkatan, dokumen jamaah, dan verifikasi pembayaran dari satu dashboard terintegrasi.",
+    highlights: [
+      "Katalog paket berisi jadwal penerbangan, hotel, rute, dan sisa kuota real-time",
+      "Formulir digital jamaah untuk data paspor, NIK, dan vaksin",
+      "Unggah bukti transfer dengan notifikasi WhatsApp ke admin",
+      "Pelacakan dokumen visa dan paspor di dashboard jamaah",
+      "Laporan keuangan dan ekspor manifes untuk maskapai dan hotel",
+    ],
+    stack: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "WhatsApp Gateway", "SMTP"],
+  },
+  {
+    id: "gran-harmoni",
+    title: "Gran Harmoni Cibitung",
+    category: "Pengembangan WordPress",
+    image: "/projects/gran-harmoni.webp",
+    imageAlt: "Website perumahan Gran Harmoni Cibitung",
+    summary: "Company profile untuk proyek perumahan di Bekasi.",
+    quantity: "Company Profile",
+    description:
+      "Website resmi proyek perumahan Gran Harmoni Cibitung: brosur digital interaktif yang menyajikan informasi rumah subsidi dan komersial, fasilitas lingkungan, serta progres pembangunan untuk calon pembeli.",
+    highlights: [
+      "Katalog tipe rumah dengan spesifikasi dan denah",
+      "Galeri rumah contoh dan fasilitas perumahan",
+      "Peta dan informasi akses ke gerbang tol serta transportasi",
+      "Tombol WhatsApp marketing di setiap halaman utama",
+      "SEO on-page untuk pencarian properti di Cibitung dan Bekasi",
+    ],
+    stack: ["WordPress", "Elementor", "SEO", "Desain Responsif"],
+  },
+  {
+    id: "emeralda-resort",
+    title: "The Emeralda Resort Bandung",
+    category: "Pengembangan WordPress",
+    image: "/projects/emeralda-resort.webp",
+    imageAlt: "Website The Emeralda Resort Bandung",
+    summary: "Company profile untuk hunian resort mewah di Padalarang.",
+    quantity: "Company Profile",
+    description:
+      "theemeraldaresortbandung.com menampilkan kawasan hunian resort eksklusif di Bandung Barat, menonjolkan arsitektur modern yang menyatu dengan alam beserta tipe unit, fasilitas, dan nilai investasinya.",
+    highlights: [
+      "Galeri foto arsitektur dan lingkungan resort",
+      "Detail tipe unit lengkap dengan spesifikasi dan denah",
+      "Lead generation lewat WhatsApp dan formulir kontak",
+      "Kompresi gambar agar tetap cepat meski banyak foto beresolusi tinggi",
+      "Konfigurasi server dan domain untuk stabilitas dan keamanan",
+    ],
+    stack: ["WordPress", "Elementor", "SEO", "Optimasi Gambar"],
+  },
+  {
+    id: "masuda-rukost",
+    title: "Masuda Rukost IPB",
+    category: "Pengembangan WordPress",
+    image: "/projects/masuda-rukost.webp",
+    imageAlt: "Website kos Masuda Rukost IPB",
+    summary: "Company profile untuk kos eksklusif di dekat kampus IPB.",
+    quantity: "Company Profile",
+    description:
+      "masudarukostipb.com membantu mahasiswa dan orang tua meninjau kamar, fasilitas, dan lingkungan Masuda Rukost di sekitar Institut Pertanian Bogor sebelum survei langsung.",
+    highlights: [
+      "Detail tiap tipe kamar: ukuran, furnitur, dan fasilitas dalam kamar",
+      "Galeri fasilitas: parkir, WiFi, keamanan 24 jam, dan ruang bersama",
+      "Tanya ketersediaan kamar lewat WhatsApp dengan satu klik",
+      "Tema mobile-first untuk target pengguna mahasiswa",
+      "SEO lokal agar mudah ditemukan di Google Maps sekitar IPB",
+    ],
+    stack: ["WordPress", "SEO Lokal", "Desain Responsif"],
+    link: "https://masudarukostipb.com",
+  },
+  {
+    id: "asuransi-syariah",
+    title: "Asuransi Kerugian Syariah",
+    category: "Pengembangan WordPress",
+    image: "/projects/asuransi-syariah.webp",
+    imageAlt: "Website Asuransi Kerugian Syariah",
+    summary: "Portal informasi produk perlindungan berbasis syariah.",
+    quantity: "Company Profile",
+    description:
+      "asuransikerugiansyariah.com mengedukasi pengunjung tentang produk perlindungan umum berbasis prinsip tolong-menolong (takaful), menjembatani perusahaan asuransi dengan nasabah yang mencari perlindungan sesuai nilai syariah.",
+    highlights: [
+      "Direktori produk dari kendaraan dan properti hingga pengangkutan laut",
+      "Panduan klaim langkah demi langkah dan formulir polis yang bisa diunduh",
+      "Formulir permintaan premi yang langsung masuk ke tim admin",
+      "SSL/TLS dan security hardening untuk melindungi data pengunjung",
+      "Optimasi kecepatan halaman dan SEO teknis untuk kata kunci keuangan",
+    ],
+    stack: ["WordPress", "SEO", "Security Hardening", "Desain Responsif"],
+    link: "https://asuransikerugiansyariah.com",
+  },
+  {
+    id: "taman-alhambra",
+    title: "Taman Alhambra",
+    category: "Pengembangan WordPress",
+    image: "/projects/taman-alhambra.webp",
+    imageAlt: "Landing page perumahan Taman Alhambra",
+    summary: "Landing page berkonversi tinggi untuk perumahan islami.",
+    quantity: "Landing Page",
+    description:
+      "Landing page yang berfokus pada konversi, mengarahkan calon pembeli memahami nilai jual Taman Alhambra, melihat galeri unit dan lokasi, lalu mengambil tindakan, semuanya dalam satu halaman.",
+    highlights: [
+      "Tata letak mengikuti customer journey dari atas ke bawah",
+      "Galeri unit dan denah yang ringan dengan lazy loading",
+      "Tombol WhatsApp melayang dan formulir kontak singkat",
+      "Desain mobile-first untuk trafik dari iklan",
+      "Pemasangan analytics untuk mengukur efektivitas kampanye",
+    ],
+    stack: ["WordPress", "Page Builder", "Lazy Loading", "Analytics"],
+    link: "https://tamanalhambra.com",
   },
 ];
 
 const filters = [
-  "All",
-  "Fullstack Projects",
-  "WordPress Development",
+  "Semua",
+  "Proyek Fullstack",
+  "Pengembangan WordPress",
 ] as const;
 
 type Filter = (typeof filters)[number];
 
 export function ProjectsSection() {
-  const [filter, setFilter] = useState<Filter>("All");
+  const [filter, setFilter] = useState<Filter>("Semua");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   useEffect(() => {
@@ -151,7 +294,7 @@ export function ProjectsSection() {
   }, [selectedProject]);
 
   const visibleProjects =
-    filter === "All"
+    filter === "Semua"
       ? projects
       : projects.filter((project) => project.category === filter);
 
@@ -161,15 +304,15 @@ export function ProjectsSection() {
         <div className="container">
           <div className="project-header">
             <Reveal className="section-heading" >
-              <p className="eyebrow">Selected work</p>
+              <p className="eyebrow">Karya pilihan</p>
               <h2 className="section-title">
-                A few things I&apos;ve
+                Beberapa proyek yang
                 <br />
-                <span className="accent-text">helped build.</span>
+                <span className="accent-text">pernah saya bangun.</span>
               </h2>
               <p className="section-copy">
-                A selection of fullstack products and WordPress experiences.
-                Select a project for its case study.
+                Pilihan produk fullstack dan website WordPress. Pilih salah satu
+                proyek untuk melihat studi kasusnya.
               </p>
             </Reveal>
             <div aria-label="Filter project berdasarkan kategori" className="project-filters">
@@ -204,7 +347,6 @@ export function ProjectsSection() {
                   transition={{ duration: 0.22, ease: "easeOut" }}
                 >
                   <div className="project-image-wrap">
-                    {/* // GANTI GAMBAR INI: ganti dengan screenshot proyek asli. */}
                     <Image
                       alt={project.imageAlt}
                       className="project-image"
@@ -226,22 +368,6 @@ export function ProjectsSection() {
               ))}
             </AnimatePresence>
           </motion.div>
-
-          <Reveal>
-            <div className="case-study-banner" id="case-study">
-              <div>
-                <p className="eyebrow">Behind the build</p>
-                <h3 className="section-title">More than a pretty interface.</h3>
-                <p className="section-copy">
-                  Explore the goals, decisions, and implementation details behind
-                  each project by opening a case study.
-                </p>
-              </div>
-              <a className="button button-secondary" href="#portfolio">
-                Explore projects <ArrowUpRight aria-hidden="true" size={15} />
-              </a>
-            </div>
-          </Reveal>
         </div>
       </section>
 
@@ -274,7 +400,6 @@ export function ProjectsSection() {
                 <X aria-hidden="true" size={18} />
               </button>
               <div className="modal-image-wrap">
-                {/* // GANTI GAMBAR INI: ganti dengan screenshot proyek asli. */}
                 <Image
                   alt={selectedProject.imageAlt}
                   className="modal-image"
@@ -311,6 +436,16 @@ export function ProjectsSection() {
                   <span key={item}>{item}</span>
                 ))}
               </div>
+              {selectedProject.link && (
+                <a
+                  className="button button-primary modal-link"
+                  href={selectedProject.link}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Kunjungi situs <ArrowUpRight aria-hidden="true" size={15} />
+                </a>
+              )}
             </motion.section>
           </motion.div>
         )}

@@ -96,11 +96,11 @@ export function HeroSection() {
           >
             <motion.div className="availability" variants={item}>
               <span aria-hidden="true" className="availability-dot" />
-              Available for selected projects
+              Terbuka untuk proyek baru
             </motion.div>
 
             <motion.p className="hero-greeting" variants={item}>
-              Hello, I&apos;m
+              Halo, saya
             </motion.p>
 
             <h1 className="hero-title">
@@ -121,12 +121,16 @@ export function HeroSection() {
 
             <motion.p className="hero-role" variants={item}>
               Fullstack Web Developer
+              <span className="hero-role-sub">
+                Information Technology Graduate
+              </span>
             </motion.p>
 
             <motion.p className="hero-description" variants={item}>
-              I build polished digital experiences and reliable web
-              applications, from the first interface to the production-ready
-              backend.
+              Lulusan S1 Teknologi Informasi dengan pengalaman mengembangkan
+              aplikasi HRIS dan ERP. Berfokus pada end-to-end development,
+              mulai dari frontend, backend, hingga database, dengan fokus pada
+              clean code, maintainability, dan scalable architecture.
             </motion.p>
 
             <motion.div className="hero-actions" variants={item}>
@@ -135,7 +139,7 @@ export function HeroSection() {
                 href="mailto:hello@muhammadripaldi.dev"
                 whileTap={{ scale: 0.96 }}
               >
-                Hire Me <ArrowUpRight aria-hidden="true" size={16} />
+                Hubungi Saya <ArrowUpRight aria-hidden="true" size={16} />
               </motion.a>
               {/* GANTI LINK CV: letakkan file CV Anda di public/ dengan nama ini. */}
               <motion.a
@@ -156,11 +160,11 @@ export function HeroSection() {
             >
               <div>
                 <CountUp suffix="+" to={1} />
-                <span className="stat-label">Years of Experience</span>
+                <span className="stat-label">Tahun Pengalaman</span>
               </div>
               <div>
                 <CountUp suffix="+" to={10} />
-                <span className="stat-label">Projects Completed</span>
+                <span className="stat-label">Proyek Selesai</span>
               </div>
             </motion.div>
           </motion.div>
@@ -224,10 +228,10 @@ export function HeroSection() {
                 </span>
                 <span>
                   <span className="floating-card-title">
-                    End-to-end builder
+                    Pengembang end-to-end
                   </span>
                   <span className="floating-card-subtitle">
-                    From idea to deployment
+                    Dari ide hingga deployment
                   </span>
                 </span>
               </motion.div>

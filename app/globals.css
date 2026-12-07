@@ -283,6 +283,8 @@ button {
 
 .marquee {
   overflow: hidden;
+  /* ruang untuk efek hover naik supaya tidak terpotong */
+  padding-block: 6px;
   /* efek memudar di kiri & kanan */
   -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
@@ -365,6 +367,15 @@ button {
   font-weight: 500;
   letter-spacing: -0.035em;
   margin: 20px 0 0;
+}
+
+.hero-role-sub {
+  color: #c5d0cd;
+  display: block;
+  font-size: 0.55em;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  margin-top: 6px;
 }
 
 .hero-description {
@@ -483,33 +494,38 @@ button {
   margin-top: 3px;
 }
 
-.about-grid {
-  align-items: start;
+.skill-header {
+  align-items: end;
   display: grid;
-  gap: 70px;
-  grid-template-columns: 0.8fr 1.2fr;
+  gap: 48px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
 }
 
-.about-copy {
-  color: #b4c0bf;
-  font-size: 1rem;
-  line-height: 1.95;
+.skill-header .section-title {
+  margin-bottom: 0;
+}
+
+.skill-intro {
   margin: 0;
+  max-width: 440px;
 }
 
 .skill-grid {
   display: grid;
-  gap: 14px;
+  gap: 16px;
+  grid-auto-rows: 1fr;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 59px;
+  margin-top: 52px;
 }
 
 .skill-card {
   background: linear-gradient(145deg, rgba(20, 29, 37, 0.84), rgba(13, 19, 25, 0.8));
   border: 1px solid var(--line);
-  border-radius: 11px;
-  min-height: 198px;
-  padding: 21px 19px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 22px;
   transition:
     border-color 180ms ease,
     transform 180ms ease,
@@ -659,7 +675,8 @@ button {
     background 180ms ease,
     border-color 180ms ease,
     box-shadow 180ms ease,
-    color 180ms ease;
+    color 180ms ease,
+    transform 180ms ease;
 }
 
 .tech-card:hover {
@@ -667,6 +684,7 @@ button {
   border-color: rgba(182, 242, 108, 0.48);
   box-shadow: 0 0 20px rgba(182, 242, 108, 0.1);
   color: #f0f8e9;
+  transform: translateY(-3px);
 }
 
 .tech-icon {
@@ -755,6 +773,7 @@ button {
 
 .project-image {
   object-fit: cover;
+  object-position: top;
   transition: transform 350ms ease;
 }
 
@@ -830,29 +849,6 @@ button {
   margin: 10px 0 0;
 }
 
-.case-study-banner {
-  align-items: center;
-  background:
-    radial-gradient(ellipse at 90% 50%, rgba(182, 242, 108, 0.1), transparent 45%),
-    #10171e;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  display: flex;
-  gap: 25px;
-  justify-content: space-between;
-  margin-top: 45px;
-  padding: 31px 35px;
-}
-
-.case-study-banner .section-title {
-  font-size: clamp(1.35rem, 3vw, 2rem);
-}
-
-.case-study-banner .section-copy {
-  font-size: 0.84rem;
-  margin-top: 8px;
-}
-
 .certification-grid {
   display: grid;
   gap: 14px;
@@ -860,40 +856,76 @@ button {
 }
 
 .certification-card {
-  align-items: flex-start;
   background: rgba(16, 23, 30, 0.82);
   border: 1px solid var(--line);
   border-radius: 11px;
+  color: inherit;
+  cursor: pointer;
   display: flex;
-  gap: 16px;
-  min-height: 145px;
-  padding: 23px;
+  flex-direction: column;
+  font: inherit;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  transition: border-color 200ms ease, transform 200ms ease;
+  width: 100%;
 }
 
-.certification-icon {
-  align-items: center;
-  background: rgba(182, 242, 108, 0.09);
-  border-radius: 9px;
-  color: var(--accent);
+.certification-card:hover,
+.certification-card:focus-visible {
+  border-color: rgba(182, 242, 108, 0.45);
+  transform: translateY(-3px);
+}
+
+.certification-thumb {
+  aspect-ratio: 1.45;
+  background: #fff;
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+
+.certification-image {
+  object-fit: cover;
+  transition: transform 350ms ease;
+}
+
+.certification-card:hover .certification-image {
+  transform: scale(1.04);
+}
+
+.certification-body {
   display: flex;
-  flex: none;
-  height: 43px;
-  justify-content: center;
-  width: 43px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px 20px;
 }
 
 .certification-title {
   font-size: 0.93rem;
   font-weight: 650;
   line-height: 1.45;
-  margin: 1px 0 8px;
 }
 
 .certification-org {
   color: var(--muted);
   font-size: 0.77rem;
   line-height: 1.55;
-  margin: 0;
+}
+
+.certification-date {
+  color: var(--accent);
+  font-size: 0.72rem;
+  margin-top: 2px;
+}
+
+.certificate-full {
+  border-radius: 9px;
+  display: block;
+  height: auto;
+  margin-bottom: 22px;
+  width: 100%;
 }
 
 .contact-strip {
@@ -1009,6 +1041,11 @@ button {
 
 .modal-image {
   object-fit: cover;
+  object-position: top;
+}
+
+.modal-link {
+  margin-top: 20px;
 }
 
 .modal-description {
@@ -1073,7 +1110,13 @@ button {
   }
 
   .skill-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-header {
+    align-items: start;
+    gap: 18px;
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1137,11 +1180,6 @@ button {
 
   .hero-title {
     font-size: clamp(3rem, 8vw, 4.8rem);
-  }
-
-  .about-grid {
-    gap: 35px;
-    grid-template-columns: 1fr;
   }
 
   .project-header {
@@ -1224,13 +1262,13 @@ button {
 
   .skill-grid {
     gap: 10px;
+    grid-auto-rows: auto;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: 38px;
   }
 
   .skill-card {
-    min-height: 184px;
-    padding: 17px 15px;
+    padding: 18px 16px;
   }
 
   .skill-title {
@@ -1258,7 +1296,6 @@ button {
     aspect-ratio: 1.7;
   }
 
-  .case-study-banner,
   .contact-strip-inner {
     align-items: flex-start;
     flex-direction: column;
