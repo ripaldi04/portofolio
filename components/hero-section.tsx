@@ -141,7 +141,6 @@ export function HeroSection() {
               >
                 Hubungi Saya <ArrowUpRight aria-hidden="true" size={16} />
               </motion.a>
-              {/* GANTI LINK CV: letakkan file CV Anda di public/ dengan nama ini. */}
               <motion.a
                 className="button button-secondary"
                 download
