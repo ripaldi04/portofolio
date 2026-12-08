@@ -967,10 +967,11 @@ button {
 
 .modal-close {
   align-items: center;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(16, 23, 30, 0.82);
   border: 1px solid var(--line);
   border-radius: 8px;
   color: #d7e2dd;
+  backdrop-filter: blur(6px);
   cursor: pointer;
   display: flex;
   height: 38px;
@@ -979,6 +980,7 @@ button {
   right: 18px;
   top: 18px;
   width: 38px;
+  z-index: 2;
 }
 
 .modal-image-wrap {

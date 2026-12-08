@@ -35,7 +35,7 @@ const projects: Project[] = [
     id: "hris",
     title: "HRIS Microservices",
     category: "Proyek Fullstack",
-    image: "/projects/hris.webp",
+    image: "/projects/hris-v2.webp",
     imageAlt: "Dashboard HRIS berisi ringkasan karyawan, kehadiran, dan cuti",
     summary: "Sistem SDM untuk data karyawan, absensi, cuti, dan penggajian.",
     quantity: ".NET Microservices",
