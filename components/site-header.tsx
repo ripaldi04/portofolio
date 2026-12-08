@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { whatsappUrl } from "@/components/contact";
 
 const navigation = [
   { label: "Beranda", href: "#home" },
@@ -46,7 +47,12 @@ export function SiteHeader() {
           ))}
         </ul>
 
-        <a className="button button-primary nav-cta" href="mailto:muhammadripaldi383@gmail.com">
+        <a
+          className="button button-primary nav-cta"
+          href={whatsappUrl}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
           Hubungi Saya <ArrowUpRight aria-hidden="true" size={15} />
         </a>
       </nav>

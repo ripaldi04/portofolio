@@ -1,4 +1,5 @@
 import { AboutAndSkills } from "@/components/about-and-skills";
+import { whatsappUrl } from "@/components/contact";
 import { CertificationsSection } from "@/components/certifications-section";
 import { HeroSection } from "@/components/hero-section";
 import { ProjectsSection } from "@/components/projects-section";
@@ -23,7 +24,12 @@ export default function Home() {
             <span>Muhammad Ripaldi</span>
           </a>
           <p>Dirancang &amp; dibangun dengan sepenuh hati. © 2026.</p>
-          <a className="footer-link" href="mailto:muhammadripaldi383@gmail.com">
+          <a
+            className="footer-link"
+            href={whatsappUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
             Ayo bekerja sama <span aria-hidden="true">↗</span>
           </a>
         </div>

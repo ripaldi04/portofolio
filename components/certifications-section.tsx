@@ -4,6 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, FileText, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { whatsappUrl } from "@/components/contact";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/reveal";
 
 type Certification = {
@@ -78,9 +79,7 @@ export function CertificationsSection() {
           <Reveal className="section-heading">
             <p className="eyebrow">Belajar &amp; berkembang</p>
             <h2 className="section-title">
-              Sertifikasi &
-              <br />
-              <span className="accent-text">pengakuan.</span>
+              Sertifikasi
             </h2>
             <p className="section-copy">
               Sertifikasi profesional yang membuktikan keahlian saya di bidang
@@ -182,13 +181,18 @@ export function CertificationsSection() {
       <section className="contact-strip">
         <div className="container contact-strip-inner">
           <div>
-            <p className="eyebrow">Punya rencana proyek?</p>
-            <h2 className="section-title">Mari wujudkan bersama.</h2>
+            <p className="eyebrow">Sedang mencari developer?</p>
+            <h2 className="section-title">Mari berdiskusi.</h2>
             <p className="section-copy">
-              Ceritakan apa yang sedang Anda bangun dan bagaimana saya bisa membantu.
+              Saya terbuka untuk posisi Fullstack Web Developer. Hubungi saya untuk berdiskusi lebih lanjut.
             </p>
           </div>
-          <a className="button button-primary" href="mailto:muhammadripaldi383@gmail.com">
+          <a
+            className="button button-primary"
+            href={whatsappUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
             Hubungi Saya <span aria-hidden="true">↗</span>
           </a>
         </div>

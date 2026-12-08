@@ -326,26 +326,6 @@ button {
     animation: none;
   }
 }
-.availability {
-  align-items: center;
-  border: 1px solid rgba(182, 242, 108, 0.19);
-  border-radius: 999px;
-  color: #b8c5c3;
-  display: inline-flex;
-  font-size: 0.76rem;
-  gap: 9px;
-  margin-bottom: 29px;
-  padding: 9px 13px;
-}
-
-.availability-dot {
-  background: var(--accent);
-  border-radius: 50%;
-  box-shadow: 0 0 12px rgba(182, 242, 108, 0.72);
-  height: 7px;
-  width: 7px;
-}
-
 .hero-greeting {
   color: #c0cbca;
   font-size: clamp(1.05rem, 2vw, 1.32rem);
@@ -576,31 +556,6 @@ button {
   display: block;
 }
 
-/* Titik "Available" berdenyut */
-.availability-dot {
-  position: relative;
-}
-
-.availability-dot::after {
-  animation: dot-pulse 2s ease-out infinite;
-  background: var(--accent);
-  border-radius: 50%;
-  content: "";
-  inset: 0;
-  position: absolute;
-}
-
-@keyframes dot-pulse {
-  0% {
-    opacity: 0.7;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(3.2);
-  }
-}
-
 /* Isi kartu melayang */
 .floating-inner {
   align-items: center;
@@ -608,11 +563,6 @@ button {
   gap: 12px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .availability-dot::after {
-    animation: none;
-  }
-}
 .tech-heading {
   margin: 0 auto;
   max-width: 660px;
@@ -1228,10 +1178,6 @@ button {
 
   .hero-copy {
     padding: 0;
-  }
-
-  .availability {
-    margin-bottom: 22px;
   }
 
   .hero-title {

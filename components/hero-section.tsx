@@ -13,6 +13,7 @@ import {
   type Variants,
 } from "framer-motion";
 import { useEffect, useRef, type MouseEvent } from "react";
+import { whatsappUrl } from "@/components/contact";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -94,11 +95,6 @@ export function HeroSection() {
             initial="hidden"
             variants={container}
           >
-            <motion.div className="availability" variants={item}>
-              <span aria-hidden="true" className="availability-dot" />
-              Terbuka untuk proyek baru
-            </motion.div>
-
             <motion.p className="hero-greeting" variants={item}>
               Halo, saya
             </motion.p>
@@ -136,7 +132,9 @@ export function HeroSection() {
             <motion.div className="hero-actions" variants={item}>
               <motion.a
                 className="button button-primary"
-                href="mailto:muhammadripaldi383@gmail.com"
+                href={whatsappUrl}
+                rel="noopener noreferrer"
+                target="_blank"
                 whileTap={{ scale: 0.96 }}
               >
                 Hubungi Saya <ArrowUpRight aria-hidden="true" size={16} />
