@@ -82,8 +82,8 @@ export function CertificationsSection() {
               Sertifikasi
             </h2>
             <p className="section-copy">
-              Sertifikasi profesional yang membuktikan keahlian saya di bidang
-              pengembangan web. Pilih salah satu untuk melihatnya.
+              Sertifikasi yang mendukung keahlian saya sebagai fullstack
+              developer. Klik kartu untuk melihat sertifikat lengkapnya.
             </p>
           </Reveal>
           <StaggerGroup className="certification-grid">

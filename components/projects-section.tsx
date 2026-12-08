@@ -311,8 +311,8 @@ export function ProjectsSection() {
                 <span className="accent-text">pernah saya bangun.</span>
               </h2>
               <p className="section-copy">
-                Pilihan produk fullstack dan website WordPress. Pilih salah satu
-                proyek untuk melihat studi kasusnya.
+                Dari sistem HRIS dan ERP hingga marketplace dan website
+                perusahaan, dibangun end-to-end dari database sampai tampilan.
               </p>
             </Reveal>
             <div aria-label="Filter project berdasarkan kategori" className="project-filters">
