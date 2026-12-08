@@ -136,7 +136,7 @@ export function HeroSection() {
             <motion.div className="hero-actions" variants={item}>
               <motion.a
                 className="button button-primary"
-                href="mailto:hello@muhammadripaldi.dev"
+                href="mailto:muhammadripaldi383@gmail.com"
                 whileTap={{ scale: 0.96 }}
               >
                 Hubungi Saya <ArrowUpRight aria-hidden="true" size={16} />

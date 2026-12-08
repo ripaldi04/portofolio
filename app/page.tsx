@@ -23,7 +23,7 @@ export default function Home() {
             <span>Muhammad Ripaldi</span>
           </a>
           <p>Dirancang &amp; dibangun dengan sepenuh hati. © 2026.</p>
-          <a className="footer-link" href="mailto:hello@muhammadripaldi.dev">
+          <a className="footer-link" href="mailto:muhammadripaldi383@gmail.com">
             Ayo bekerja sama <span aria-hidden="true">↗</span>
           </a>
         </div>

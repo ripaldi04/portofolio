@@ -46,7 +46,7 @@ export function SiteHeader() {
           ))}
         </ul>
 
-        <a className="button button-primary nav-cta" href="mailto:hello@muhammadripaldi.dev">
+        <a className="button button-primary nav-cta" href="mailto:muhammadripaldi383@gmail.com">
           Hubungi Saya <ArrowUpRight aria-hidden="true" size={15} />
         </a>
       </nav>

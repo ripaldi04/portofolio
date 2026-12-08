@@ -188,7 +188,7 @@ export function CertificationsSection() {
               Ceritakan apa yang sedang Anda bangun dan bagaimana saya bisa membantu.
             </p>
           </div>
-          <a className="button button-primary" href="mailto:hello@muhammadripaldi.dev">
+          <a className="button button-primary" href="mailto:muhammadripaldi383@gmail.com">
             Hubungi Saya <span aria-hidden="true">↗</span>
           </a>
         </div>
