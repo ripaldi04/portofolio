@@ -88,7 +88,7 @@ const projects: Project[] = [
     id: "pelestari-hub",
     title: "Pelestari Hub",
     category: "Proyek Fullstack",
-    image: "/projects/pelestari-hub-v2.webp",
+    image: "/projects/pelestari-hub-v3.webp",
     imageAlt: "Halaman Jurnal Umum di Pelestari Hub",
     summary: "ERP internal untuk keuangan, SDM, general affair, dan pelatihan.",
     quantity: "ERP Internal",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "../globals.css";
 
 export const metadata: Metadata = {
   title: "Muhammad Ripaldi | Fullstack Web Developer",
@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "Portfolio Muhammad Ripaldi, Fullstack Web Developer yang membangun aplikasi web modern, responsif, dan siap produksi.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function ClassicLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className="h-full antialiased">
       <body className="min-h-full flex flex-col">{children}</body>

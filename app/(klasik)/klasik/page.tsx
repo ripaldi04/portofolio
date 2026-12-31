@@ -6,7 +6,7 @@ import { ProjectsSection } from "@/components/projects-section";
 import { SiteHeader } from "@/components/site-header";
 import { TechStackSection } from "@/components/tech-stack-section";
 
-export default function Home() {
+export default function ClassicPage() {
   return (
     <>
       <SiteHeader />
@@ -24,6 +24,10 @@ export default function Home() {
             <span>Muhammad Ripaldi</span>
           </a>
           <p>Dirancang &amp; dibangun dengan sepenuh hati. © 2026.</p>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a className="footer-link" href="/">
+            Versi meja 3D
+          </a>
           <a
             className="footer-link"
             href={whatsappUrl}
